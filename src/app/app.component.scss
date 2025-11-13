@@ -1,0 +1,19 @@
+body {
+  background-color: #f0f0f0;
+}
+
+.container {
+  margin-left: 100px;
+  margin-right: 100px;
+}
+
+.mat-toolbar {
+  background-color: darkblue;
+
+  .title {
+    color: white;
+    font-size: 20px;
+    margin-left: 20px;
+    text-decoration: underline;
+  }
+}

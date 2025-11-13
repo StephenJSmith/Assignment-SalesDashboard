@@ -1,0 +1,86 @@
+<div class="filters-dialog">
+  <h3 mat-dialog-title>
+    <mat-icon>search</mat-icon>
+    Search by salesperson name and code
+  </h3>
+
+  <mat-dialog-content>
+    <div class="tables-container">
+      <div class="table-wrapper">
+        <table mat-table [dataSource]="employeesDataSource">
+          <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef>
+              <mat-checkbox
+                [checked]="isAllEmployeesSelected()"
+                [indeterminate]="isSomeEmployeesSelected()"
+                (change)="onToggleAllEmployees()"
+                aria-label="Select all employees"
+              >
+                <span class='column-header-text'>Employee Name</span>
+              </mat-checkbox>
+            </th>
+            <td mat-cell *matCellDef="let employeeName">
+              <mat-checkbox
+                (change)="onEmployeeToggled(employeeName)"
+                [checked]="employeesSelection.isSelected(employeeName)"
+                aria-label="Select employee"
+              ></mat-checkbox>
+              {{ employeeName }}
+            </td>
+          </ng-container>
+
+          <tr
+            mat-header-row
+            *matHeaderRowDef="employeesDisplayedColumns"
+            class="column-header-text"
+          ></tr>
+          <tr
+            mat-row
+            *matRowDef="let row; columns: employeesDisplayedColumns"
+          ></tr>
+        </table>
+      </div>
+
+      <div class="table-wrapper">
+        <table mat-table [dataSource]="categoriesDataSource">
+          <ng-component matColumnDef="category">
+            <th mat-header-cell *matHeaderCellDef>
+              <mat-checkbox
+                [checked]="isAllCategoriesSelected()"
+                [indeterminate]="isSomeCategoriesSelected()"
+                (change)="onToggleAllCategories()"
+                aria-label="Select all Product Codes"
+              >
+                <span class="column-header-text">Product Codes</span>
+              </mat-checkbox>
+            </th>
+            <td mat-cell *matCellDef="let category">
+              <mat-checkbox
+                (change)="onCategoryToggled(category)"
+                [checked]="categoriesSelection.isSelected(category)"
+                aria-label="Select category"
+              ></mat-checkbox>
+              {{ category.code }} {{ category.name }}
+            </td>
+          </ng-component>
+
+          <tr mat-header-row *matHeaderRowDef="categoriesDisplayedColumns"></tr>
+          <tr
+            mat-row
+            *matRowDef="let row; columns: categoriesDisplayedColumns"
+          ></tr>
+        </table>
+      </div>
+    </div>
+  </mat-dialog-content>
+
+  <mat-dialog-actions>
+    @if(isDirty()) {
+    <button mat-button (click)="onClose()" class="close-button">
+      Close - Lose unsaved changes
+    </button>
+    }
+    <button mat-raised-button (click)="onSaveFilters()">Save Filters</button>
+    <button mat-flat-button (click)="onApplyFilters()">Apply Filters</button>
+  </mat-dialog-actions>
+</div>
